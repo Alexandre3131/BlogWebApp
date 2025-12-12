@@ -1,0 +1,66 @@
+@model BlogWebApp.Models.Article
+
+@{
+    ViewData["Title"] = "Modifier l'article";
+}
+
+<h1>Modifier l'article</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        
+        <form asp-action="Edit" enctype="multipart/form-data">
+            
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="PublishedDate" />
+            <input type="hidden" asp-for="AuthorId" />
+            <input type="hidden" asp-for="ImagePath" /> <div class="form-group mb-3">
+                <label asp-for="Title" class="control-label fw-bold"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CategoryId" class="control-label fw-bold">Catégorie</label>
+                <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="card bg-light mb-3">
+                <div class="card-body">
+                    <label class="fw-bold mb-2">Image de couverture</label>
+                    
+                    @if (!string.IsNullOrEmpty(Model.ImagePath))
+                    {
+                        <div class="mb-2">
+                            <p class="text-muted small">Image actuelle :</p>
+                            <img src="@Model.ImagePath" alt="Image actuelle" style="max-height: 150px; border-radius: 5px;" />
+                        </div>
+                    }
+
+                    <label asp-for="ImageFile" class="control-label mt-2">Changer l'image (optionnel)</label>
+                    <input asp-for="ImageFile" type="file" class="form-control" accept="image/*" />
+                    <span asp-validation-for="ImageFile" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Content" class="control-label fw-bold"></label>
+                <textarea asp-for="Content" class="form-control" rows="10"></textarea>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Enregistrer les modifications" class="btn btn-warning btn-lg" />
+                <a asp-action="Index" class="btn btn-secondary btn-lg ms-2">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

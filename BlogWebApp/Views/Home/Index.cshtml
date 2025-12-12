@@ -1,8 +1,127 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Portfolio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
+    <div class="container-fluid py-5">
+        <div style="font-size: 4rem;">👨‍💻</div> <h1 class="display-4 fw-bold">Bonjour, je suis Alexandre</h1>
+        <p class="col-md-8 fs-4 mx-auto text-muted">
+            Étudiant en développement et passionné par le création d'applications web
+        </p>
+        <div class="mt-4">
+            <a href="#projects" class="btn btn-primary btn-lg px-4 gap-3">Voir mes projets</a>
+            <a href="#contact" class="btn btn-outline-secondary btn-lg px-4">Me contacter</a>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-3">À propos de moi</h2>
+            <p class="lead">
+                Actuellement en formation, je me spécialise dans le développement backend avec ASP.NET Core.
+            </p>
+            <p>
+                J'aime concevoir des architectures logicielles propres, robustes et maintenables notamment grâce au modèle MVC. 
+            </p>
+        </div>
+        <div class="col-md-6">
+            <div class="p-4 border rounded bg-white shadow-sm">
+                <h4 class="mb-3">Mes Compétences Techniques</h4>
+                
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-primary fs-6">C# / .NET 8</span>
+                    <span class="badge bg-info text-dark fs-6">ASP.NET Core MVC</span>
+                    <span class="badge bg-success fs-6">Entity Framework</span>
+                    <span class="badge bg-secondary fs-6">SQL / SQLite</span>
+                    <span class="badge bg-dark fs-6">Git / GitHub</span>
+                    <span class="badge bg-warning text-dark fs-6">HTML / CSS / Bootstrap</span>
+                    <span class="badge bg-danger fs-6">Linux / Ubuntu</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="my-5" />
+
+<div id="projects" class="container mb-5">
+    <h2 class="text-center fw-bold mb-5">Mes projets</h2>
+    
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        
+        <div class="col">
+            <div class="card h-100 shadow-sm border-primary">
+                <div class="card-header bg-primary text-white fw-bold">Projet Actuel</div>
+                <div class="card-body">
+                    <h5 class="card-title">BlogWebApp (.NET 8)</h5>
+                    <p class="card-text">
+                        Une application complète de blog avec gestion d'utilisateurs, rôles Admin/Author, upload d'images et CRUD complet.
+                    </p>
+                    <ul>
+                        <li>Architecture MVC</li>
+                        <li>Identity & Sécurité</li>
+                        <li>EF Core & SQLite</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a asp-controller="Articles" asp-action="Index" class="btn btn-primary w-100">Consulter</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Site web de transport tissea</h5>
+                    <p class="card-text">
+                        Site permettant la gestion et consultation des horaires et itinéraires des transports en commun en France.
+                    </p>
+                    <span class="badge bg-secondary">Python</span>
+                    <span class="badge bg-secondary">FastAPI</span>
+                    <span class="badge bg-secondary">Angular</span>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="https://github.com/Alexandre3131/fastapi-tissea" class="btn btn-primary w-100">Code source (GitHub)</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">API Météo Wrapper</h5>
+                    <p class="card-text">
+                        Consommation d'une API REST externe pour afficher les prévisions météo d'une ville donnée.
+                    </p>
+                    <span class="badge bg-secondary">API REST</span>
+                    <span class="badge bg-secondary">JSON</span>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="#" class="btn btn-outline-secondary w-100 disabled">En cours...</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="contact" class="bg-dark text-white p-5 rounded-3 mt-5">
+    <div class="text-center">
+        <h2 class="fw-bold">Envie de collaborer ?</h2>
+        <p class="lead mb-4">Je suis à l'écoute d'opportunités.</p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a href="mailto:alexandre.benachir@gmail.com" class="btn btn-light btn-lg">
+                ✉️ Me contacter par Email
+            </a>
+            <a href="https://github.com/Alexandre3131" target="_blank" class="btn btn-light btn-lg">
+                🐙 GitHub
+            </a>
+            <a href="https://linkedin.com/" target="_blank" class="btn btn-light btn-lg">
+                💼 LinkedIn
+            </a>
+        </div>
+    </div>
 </div>
